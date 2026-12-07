@@ -81,7 +81,7 @@
             <ng-template pTemplate="footer">
               <div>
                   <p-button label="Back" (onClick)="prevPage1()" icon="pi pi-angle-left"></p-button>
-                  <p-button class="float-right" label="Next" (onClick)="nextPage1()" icon="pi pi-angle-right" iconPos="right"></p-button>
+                  <p-button class="float-right" label="Next" [disabled]="!events || events.length === 0" (onClick)="nextPage1()" icon="pi pi-angle-right" iconPos="right"></p-button>
               </div>
 
 

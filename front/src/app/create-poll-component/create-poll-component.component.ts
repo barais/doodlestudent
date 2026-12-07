@@ -223,6 +223,9 @@ export class CreatePollComponentComponent implements OnInit {
   }
 
   nextPage1(): void {
+    if (!this.events || this.events.length === 0) {
+      return;
+    }
     console.log(this.poll.id);
     if (this.poll.id == null) {
       this.events.forEach(e => {
