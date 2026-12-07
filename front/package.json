@@ -41,6 +41,7 @@
     "@types/jasmine": "4.3.5",
     "@types/jasminewd2": "2.0.10",
     "@types/node": "20.5.1",
+    "@types/selenium-webdriver": "^4.35.7",
     "codelyzer": "6.0.2",
     "jasmine-core": "5.1.0",
     "jasmine-spec-reporter": "7.0.0",
@@ -50,6 +51,7 @@
     "karma-jasmine": "5.1.0",
     "karma-jasmine-html-reporter": "2.1.0",
     "protractor": "7.0.0",
+    "selenium-webdriver": "^4.51.0",
     "ts-node": "10.9.1",
     "tslint": "6.1.0",
     "typescript": "5.1.6"

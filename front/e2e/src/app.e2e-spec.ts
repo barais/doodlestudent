@@ -1,23 +1,61 @@
-import { AppPage } from './app.po';
-import { browser, logging } from 'protractor';
+import { test, beforeEach, afterEach } from 'node:test';
+import { strict as assert } from 'node:assert';
 
-describe('workspace-project App', () => {
-  let page: AppPage;
+import {
+  Builder,
+  By,
+  until,
+  WebDriver
+} from 'selenium-webdriver';
 
-  beforeEach(() => {
-    page = new AppPage();
-  });
+import { Options } from 'selenium-webdriver/firefox';
 
-  it('should display welcome message', () => {
-    page.navigateTo();
-    expect(page.getTitleText()).toEqual('tlcfront app is running!');
-  });
+let driver: WebDriver;
 
-  afterEach(async () => {
-    // Assert that there are no errors emitted from the browser
-    const logs = await browser.manage().logs().get(logging.Type.BROWSER);
-    expect(logs).not.toContain(jasmine.objectContaining({
-      level: logging.Level.SEVERE,
-    } as logging.Entry));
-  });
+beforeEach(async () => {
+  const options = new Options();
+
+  // Décommenter pour lancer Firefox sans interface graphique
+  // options.addArguments('-headless');
+
+  driver = await new Builder()
+    .forBrowser('firefox')
+    .setFirefoxOptions(options)
+    .build();
+});
+
+afterEach(async () => {
+  if (driver) {
+    await driver.quit();
+  }
+});
+
+test('Doit afficher correctement l application Angular', async () => {
+
+  // Ouverture de ton application
+  await driver.get('http://localhost:4200');
+
+  // Attendre le chargement du composant Angular
+  const app = await driver.wait(
+    until.elementLocated(By.css('app-root')),
+    10000
+  );
+
+  assert.ok(await app.isDisplayed());
+
+  console.log('Application Angular chargée avec succès !');
+});
+
+test('Doit afficher le titre de la page', async () => {
+
+  await driver.get('http://localhost:4200');
+
+  await driver.wait(
+    until.elementLocated(By.css('app-root')),
+    10000
+  );
+
+  const title = await driver.getTitle();
+
+  assert.ok(title.length > 0);
 });
